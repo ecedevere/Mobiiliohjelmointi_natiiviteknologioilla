@@ -11,9 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -43,6 +45,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun CalcElectricity (modifier: Modifier = Modifier) {
     var inputFromUser by remember { mutableStateOf("") }
+    var price by remember { mutableFloatStateOf(0f) }
+
     Column(
         modifier = modifier.padding(16.dp)
     ) {
@@ -50,7 +54,7 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
             text = "Cost of electricity",
             fontSize = 24.sp
         )
-        OutlinedTextField(
+        OutlinedTextField (
             value = inputFromUser,
             onValueChange = {inputFromUser = it},
             label = {
@@ -61,6 +65,13 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
+        Text (
+            text = "Price/kWh ${"%.2f".format(price)}"
+        )
+        Slider (
+            value = price,
+            onValueChange = { price = it },
+            valueRange = 0f..8f
+        )
     }
 }
-
