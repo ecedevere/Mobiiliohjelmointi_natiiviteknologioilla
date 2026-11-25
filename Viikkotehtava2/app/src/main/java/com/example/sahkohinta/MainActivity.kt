@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.sahkohinta.ui.theme.SahkohintaTheme
 
 class MainActivity : ComponentActivity() {
@@ -37,7 +38,8 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
         modifier = modifier.padding(16.dp)
     ) {
         Text (
-            text = "Cost of electricity"
+            text = "Cost of electricity",
+            fontSize = 24.sp
         )
     }
 }
