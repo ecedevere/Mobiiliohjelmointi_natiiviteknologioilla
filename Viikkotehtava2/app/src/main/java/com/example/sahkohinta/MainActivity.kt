@@ -46,6 +46,7 @@ class MainActivity : ComponentActivity() {
 fun CalcElectricity (modifier: Modifier = Modifier) {
     var inputFromUser by remember { mutableStateOf("") }
     var price by remember { mutableFloatStateOf(0f) }
+    var selected by remember {mutableStateOf(false)}
 
     Column(
         modifier = modifier.padding(16.dp)
@@ -71,7 +72,8 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
         Slider (
             value = price,
             onValueChange = { price = it },
-            valueRange = 0f..8f
+            valueRange = 0f..1f
         )
+
     }
 }
