@@ -53,6 +53,12 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
     var price by remember { mutableFloatStateOf(0f) }
     var selected by remember {mutableStateOf(false)}
 
+    val kwh = inputFromUser.toDoubleOrNull() ?: 0.0
+    val vatMultiplier = if (selected) 1.10 else 1.24
+    val finalPrice = price * kwh * vatMultiplier
+    val finalPriceFormatted = "%.2f".format(finalPrice)
+
+
     Column(
         modifier = modifier.padding(16.dp)
     ) {
@@ -94,11 +100,12 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.primary
         ) {
             Text (
-                text = "FINAL PRICE €",
+                text = "${finalPriceFormatted}€",
                 modifier = Modifier.padding(8.dp)
             )
         }
 
     }
 }
+
 
