@@ -30,6 +30,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.sahkohinta.ui.theme.SahkohintaTheme
+import kotlin.math.ceil
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,9 +56,8 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
 
     val kwh = inputFromUser.toDoubleOrNull() ?: 0.0
     val vatMultiplier = if (selected) 1.10 else 1.24
-    val finalPrice = price * kwh * vatMultiplier
-    val finalPriceFormatted = "%.2f".format(finalPrice)
-
+    val priceCents = ceil(price * 100.0)
+    val finalPrice = priceCents/100 * kwh * vatMultiplier
 
     Column(
         modifier = modifier.padding(16.dp)
@@ -78,7 +78,7 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
         Text (
-            text = "Price/kWh ${"%.2f".format(price)}"
+            text = "Price/kWh ${"%.2f".format(priceCents/100)}"
         )
         Slider (
             value = price,
@@ -100,7 +100,7 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.primary
         ) {
             Text (
-                text = "${finalPriceFormatted}€",
+                text = "${finalPrice}€",
                 modifier = Modifier.padding(8.dp)
             )
         }
