@@ -103,7 +103,7 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
             modifier = Modifier.align(Alignment.CenterHorizontally)
         ) {
             Text (
-                text = "${finalPrice}€",
+                text = "${"%.0f".format(finalPrice)}€",
                 modifier = Modifier.padding(8.dp)
             )
         }
