@@ -97,7 +97,8 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
             )
         }
         Surface (
-            color = MaterialTheme.colorScheme.primary
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.align(Alignment.CenterHorizontally)
         ) {
             Text (
                 text = "${finalPrice}€",
