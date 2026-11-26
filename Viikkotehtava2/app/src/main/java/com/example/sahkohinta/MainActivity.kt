@@ -26,8 +26,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.sahkohinta.ui.theme.SahkohintaTheme
@@ -65,7 +65,7 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text (
-            text = "Cost of electricity",
+            text = stringResource(R.string.cost_of_electricity),
             fontSize = 24.sp
         )
         OutlinedTextField (
@@ -73,14 +73,14 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
             onValueChange = {inputFromUser = it},
             label = {
                 Text(
-                    "Consumption in kWh"
+                    stringResource(R.string.consumption_in_kwh)
                 )
             },
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
         Text (
-            text = "Price/kWh ${"%.2f".format(priceCents/100)}"
+            text = stringResource(R.string.price_kwh, "%.2f".format(priceCents / 100))
         )
         Slider (
             value = price,
@@ -95,7 +95,7 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
                 onCheckedChange = {selected = it}
             )
             Text (
-                text = "VAT 10%"
+                text = stringResource(R.string.vat_10)
             )
         }
         Surface (
@@ -103,7 +103,7 @@ fun CalcElectricity (modifier: Modifier = Modifier) {
             modifier = Modifier.align(Alignment.CenterHorizontally)
         ) {
             Text (
-                text = "${"%.0f".format(finalPrice)}€",
+                text = stringResource(R.string.final_price_formatted, "%.0f".format(finalPrice)),
                 modifier = Modifier.padding(8.dp)
             )
         }
