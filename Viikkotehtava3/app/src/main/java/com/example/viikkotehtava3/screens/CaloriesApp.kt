@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.viikkotehtava3.components.GenderChoice
 import com.example.viikkotehtava3.components.Heading
 import com.example.viikkotehtava3.components.NumericField
 
@@ -21,6 +22,7 @@ fun CaloriesApp (modifier: Modifier = Modifier) {
     val formModifier: Modifier = Modifier.fillMaxWidth()
 
     var weight by remember { mutableStateOf("") }
+    var female by remember {mutableStateOf(true)}
 
     Column(
         modifier= modifier.padding(8.dp)
@@ -28,6 +30,9 @@ fun CaloriesApp (modifier: Modifier = Modifier) {
         Heading(formModifier,"Calories")
         NumericField("Enter weight", weight) {
             weight = it
+        }
+        GenderChoice(female) {
+            female = it
         }
     }
 
