@@ -2,7 +2,6 @@ package com.example.viikkotehtava3.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,8 +23,6 @@ import com.example.viikkotehtava3.components.NumericField
 
 @Composable
 fun CaloriesApp (modifier: Modifier = Modifier) {
-    val formModifier: Modifier = Modifier.fillMaxWidth()
-
     var weight by remember { mutableStateOf("") }
     var female by remember {mutableStateOf(true)}
     var intensity by remember { mutableStateOf(1.3f) }
@@ -35,7 +32,7 @@ fun CaloriesApp (modifier: Modifier = Modifier) {
         modifier= modifier.padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Heading(formModifier,"Calories")
+        Heading("Calories")
         NumericField("Enter weight", weight) {
             weight = it
         }
