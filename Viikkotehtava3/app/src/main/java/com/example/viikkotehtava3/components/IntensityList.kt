@@ -49,11 +49,20 @@ fun IntensityList(onClick: (Float) -> Unit) {
             }
         ) {
             items.forEach { item ->
+                val intensity: Float = when (item) {
+                    "Light" -> 1.3f
+                    "Usual" -> 1.5f
+                    "Moderate" -> 1.7f
+                    "Hard" -> 2f
+                    "Very hard" -> 2.2f
+                    else -> 0.0f
+                }
                 DropdownMenuItem(
                     text = {
                         Text(item)
                     },
                     onClick = {
+                        onClick(intensity)
                         selected = item
                         expanded = false
                     },
