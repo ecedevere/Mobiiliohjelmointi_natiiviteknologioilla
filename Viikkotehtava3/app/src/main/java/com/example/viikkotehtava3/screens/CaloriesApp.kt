@@ -1,5 +1,6 @@
 package com.example.viikkotehtava3.screens
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -31,7 +32,8 @@ fun CaloriesApp (modifier: Modifier = Modifier) {
     var result by remember {mutableIntStateOf(0)}
 
     Column(
-        modifier= modifier.padding(8.dp)
+        modifier= modifier.padding(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Heading(formModifier,"Calories")
         NumericField("Enter weight", weight) {
