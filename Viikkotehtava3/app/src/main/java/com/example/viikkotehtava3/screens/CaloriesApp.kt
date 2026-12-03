@@ -6,19 +6,29 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.viikkotehtava3.components.Heading
+import com.example.viikkotehtava3.components.NumericField
 
 
 @Composable
 fun CaloriesApp (modifier: Modifier = Modifier) {
     val formModifier: Modifier = Modifier.fillMaxWidth()
 
+    var weight by remember { mutableStateOf("") }
+
     Column(
         modifier= modifier.padding(8.dp)
     ) {
         Heading(formModifier,"Calories")
+        NumericField("Enter weight", weight) {
+            weight = it
+        }
     }
 
 }
