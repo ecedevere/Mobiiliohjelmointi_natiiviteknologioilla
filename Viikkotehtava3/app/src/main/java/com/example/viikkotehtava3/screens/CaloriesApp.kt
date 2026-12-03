@@ -45,16 +45,16 @@ fun CaloriesApp (modifier: Modifier = Modifier) {
         IntensityList( ) {
             intensity = it
         }
+        Text(
+            text = result.toString(),
+            color = MaterialTheme.colorScheme.secondary,
+            fontWeight = FontWeight.Bold
+        )
         Calculation(
             female = female,
             weight = weight,
             intensity = intensity,
             setResult = {result = it}
-        )
-        Text(
-            text = result.toString(),
-            color = MaterialTheme.colorScheme.secondary,
-            fontWeight = FontWeight.Bold
         )
     }
 
