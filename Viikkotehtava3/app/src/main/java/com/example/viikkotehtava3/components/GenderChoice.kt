@@ -6,6 +6,8 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.stringResource
+import com.example.viikkotehtava3.R
 
 @Composable
 fun GenderChoice(female: Boolean, setFemale: (Boolean) -> Unit){
@@ -19,7 +21,7 @@ fun GenderChoice(female: Boolean, setFemale: (Boolean) -> Unit){
                     setFemale(true)
                 }
             )
-            Text("Female")
+            Text(stringResource(R.string.female))
         }
         Row(
             verticalAlignment = Alignment.CenterVertically
@@ -30,7 +32,7 @@ fun GenderChoice(female: Boolean, setFemale: (Boolean) -> Unit){
                     setFemale(false)
                 }
             )
-            Text("Male")
+            Text(stringResource(R.string.male))
         }
     }
 }

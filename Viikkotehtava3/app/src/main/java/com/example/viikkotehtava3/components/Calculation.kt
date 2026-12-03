@@ -5,6 +5,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.viikkotehtava3.R
 
 @Composable
 fun Calculation (female: Boolean, weight: String, intensity: Float, setResult: (Int) -> Unit) {
@@ -19,6 +21,6 @@ fun Calculation (female: Boolean, weight: String, intensity: Float, setResult: (
             }
         },
     ) {
-        Text("Calculate".uppercase())
+        Text(stringResource(R.string.calculate).uppercase())
     }
 }

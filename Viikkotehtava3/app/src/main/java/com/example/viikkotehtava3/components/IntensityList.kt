@@ -14,13 +14,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.viikkotehtava3.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun IntensityList(onClick: (Float) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
-    var selected by remember { mutableStateOf("Light") }
-    val items = listOf("Light","Usual","Moderate","Hard","Very hard")
+    val lightText = stringResource(R.string.light)
+    var selected by remember { mutableStateOf(lightText) }
+    val items = listOf(stringResource(R.string.light),
+        stringResource(R.string.usual), stringResource(R.string.moderate),
+        stringResource(R.string.hard), stringResource(R.string.very_hard)
+    )
 
     ExposedDropdownMenuBox(
         expanded = expanded,
@@ -32,11 +38,12 @@ fun IntensityList(onClick: (Float) -> Unit) {
         OutlinedTextField(
             readOnly = true,
             label = {
-                Text("Select intensity")
+                Text(stringResource(R.string.select_intensity))
             },
             value = selected,
             onValueChange = {selected = it},
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled = true),
             trailingIcon = {
                 ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
@@ -50,11 +57,11 @@ fun IntensityList(onClick: (Float) -> Unit) {
         ) {
             items.forEach { item ->
                 val intensity: Float = when (item) {
-                    "Light" -> 1.3f
-                    "Usual" -> 1.5f
-                    "Moderate" -> 1.7f
-                    "Hard" -> 2f
-                    "Very hard" -> 2.2f
+                    stringResource(R.string.light) -> 1.3f
+                    stringResource(R.string.usual) -> 1.5f
+                    stringResource(R.string.moderate) -> 1.7f
+                    stringResource(R.string.hard) -> 2f
+                    stringResource(R.string.very_hard) -> 2.2f
                     else -> 0.0f
                 }
                 DropdownMenuItem(

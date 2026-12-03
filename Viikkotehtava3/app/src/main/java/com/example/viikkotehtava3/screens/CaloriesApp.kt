@@ -12,8 +12,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.viikkotehtava3.R
 import com.example.viikkotehtava3.components.Calculation
 import com.example.viikkotehtava3.components.GenderChoice
 import com.example.viikkotehtava3.components.Heading
@@ -32,8 +34,8 @@ fun CaloriesApp (modifier: Modifier = Modifier) {
         modifier= modifier.padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Heading("Calories")
-        NumericField("Enter weight", weight) {
+        Heading(stringResource(R.string.calories))
+        NumericField(stringResource(R.string.enter_weight), weight) {
             weight = it
         }
         GenderChoice(female) {
