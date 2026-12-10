@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">Viikkotehtava4</string>
+    <string name="open_menu">Open menu</string>
+    <string name="open_submenu">Open submenu</string>
+    <string name="info">Info</string>
+    <string name="home_nav">home</string>
+    <string name="info_nav">info</string>
+    <string name="settings">Settings</string>
+    <string name="settings_nav">settings</string>
+    <string name="back">Back</string>
+    <string name="my_app">My app</string>
+    <string name="home_screen">Home screen</string>
+    <string name="info_screen">Info Screen</string>
+    <string name="info_name">Info</string>
+    <string name="settings_name">Settings</string>
+    <string name="settings_screen">Settings Screen</string>
 </resources>
