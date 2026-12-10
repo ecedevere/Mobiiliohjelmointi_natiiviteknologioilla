@@ -12,6 +12,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -53,6 +56,37 @@ class MainActivity : ComponentActivity() {
                                         imageVector = Icons.Filled.Menu,
                                         contentDescription = "Menu icon"
                                     )
+                                }
+                            },
+                            actions = {
+                                IconButton(
+                                    onClick = {}
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.MoreVert,
+                                        contentDescription = "Open menu"
+                                    )
+                                }
+                                DropdownMenu(
+
+                                ) {
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                "Info"
+                                            )
+                                        },
+                                        onClick = {}
+                                    )
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                "Settings"
+                                            )
+                                        },
+                                        onClick = {}
+                                    )
+
                                 }
                             }
                         )
