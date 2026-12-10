@@ -1,13 +1,24 @@
 package com.example.viikkotehtava4.screens
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.material3.Text
+import androidx.navigation.NavController
+import com.example.viikkotehtava4.components.MainTopAppBar
+import com.example.viikkotehtava4.components.ScreenTopBar
 
 @Composable
-fun InfoScreen(navController: NavController, modifier: Modifier = Modifier) {
-    Text (
-        modifier = modifier,
-        text = "Info Screen"
-    )
+fun InfoScreen(navController: NavController) {
+    Scaffold(
+        topBar = {
+            ScreenTopBar("Info", navController)
+        },
+    ) { innerPadding ->
+        Text(
+            text = "Info Screen",
+            modifier = Modifier.padding(innerPadding)
+        )
+    }
 }
