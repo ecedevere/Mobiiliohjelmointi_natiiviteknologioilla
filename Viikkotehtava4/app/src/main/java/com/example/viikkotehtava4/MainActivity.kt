@@ -41,62 +41,6 @@ class MainActivity : ComponentActivity() {
         setContent {
             Viikkotehtava4Theme {
                 Scaffold(
-                    topBar = {
-                        var expanded by remember { mutableStateOf(false) }
-                        TopAppBar(
-                            title = {
-                                Text(
-                                    "My app"
-                                )
-                            },
-                            colors = TopAppBarDefaults.topAppBarColors(
-                                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                titleContentColor = MaterialTheme.colorScheme.primary,
-                            ),
-                            navigationIcon = {
-                                IconButton(
-                                    onClick = {}
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Filled.Menu,
-                                        contentDescription = "Menu icon"
-                                    )
-                                }
-                            },
-                            actions = {
-                                IconButton(
-                                    onClick = {expanded = !expanded}
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Filled.MoreVert,
-                                        contentDescription = "Open menu"
-                                    )
-                                }
-                                DropdownMenu(
-                                    expanded = expanded,
-                                    onDismissRequest = {expanded = false}
-                                ) {
-                                    DropdownMenuItem(
-                                        text = {
-                                            Text(
-                                                "Info"
-                                            )
-                                        },
-                                        onClick = {navController.navigate("info")}
-                                    )
-                                    DropdownMenuItem(
-                                        text = {
-                                            Text(
-                                                "Settings"
-                                            )
-                                        },
-                                        onClick = {navController.navigate("settings")}
-                                    )
-
-                                }
-                            }
-                        )
-                    },
                     modifier = Modifier.fillMaxSize()) { innerPadding ->
                     MyHomeworkApp(
                         modifier = Modifier.padding(innerPadding)
