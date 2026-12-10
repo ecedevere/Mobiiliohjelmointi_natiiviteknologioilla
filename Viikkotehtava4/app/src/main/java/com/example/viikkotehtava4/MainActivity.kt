@@ -50,23 +50,3 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
-@Composable
-fun MyHomeworkApp (modifier: Modifier = Modifier) {
-    val navController = rememberNavController()
-
-    NavHost (
-        navController = navController,
-        startDestination = "home"
-    ) {
-        composable (route = "home") {
-            HomeScreen(navController = navController,  modifier)
-        }
-        composable (route = "info") {
-            InfoScreen(navController = navController, modifier)
-        }
-        composable (route = "settings") {
-            SettingsScreen(navController = navController, modifier)
-        }
-    }
-}
