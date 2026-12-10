@@ -5,7 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.material3.Text
 
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier) {
+fun HomeScreen(navController: NavController, modifier: Modifier = Modifier) {
     Text (
         modifier = modifier,
         text = "Home Screen"

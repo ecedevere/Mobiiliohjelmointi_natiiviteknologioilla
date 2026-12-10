@@ -82,7 +82,7 @@ class MainActivity : ComponentActivity() {
                                                 "Info"
                                             )
                                         },
-                                        onClick = {}
+                                        onClick = {navController.navigate("info")}
                                     )
                                     DropdownMenuItem(
                                         text = {
@@ -90,7 +90,7 @@ class MainActivity : ComponentActivity() {
                                                 "Settings"
                                             )
                                         },
-                                        onClick = {}
+                                        onClick = {navController.navigate("settings")}
                                     )
 
                                 }
@@ -116,13 +116,13 @@ fun MyHomeworkApp (modifier: Modifier = Modifier) {
         startDestination = "home"
     ) {
         composable (route = "home") {
-            HomeScreen(modifier)
+            HomeScreen(navController = navController,  modifier)
         }
         composable (route = "info") {
-            InfoScreen(modifier)
+            InfoScreen(navController = navController, modifier)
         }
         composable (route = "settings") {
-            SettingsScreen(modifier)
+            SettingsScreen(navController = navController, modifier)
         }
     }
 }

@@ -5,7 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.material3.Text
 
 @Composable
-fun SettingsScreen(modifier: Modifier = Modifier) {
+fun SettingsScreen(navController: NavController, modifier: Modifier = Modifier) {
     Text (
         modifier = modifier,
         text = "Settings Screen"

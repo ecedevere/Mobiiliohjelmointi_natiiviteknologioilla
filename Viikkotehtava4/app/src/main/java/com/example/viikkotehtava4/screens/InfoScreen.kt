@@ -5,7 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.material3.Text
 
 @Composable
-fun InfoScreen(modifier: Modifier = Modifier) {
+fun InfoScreen(navController: NavController, modifier: Modifier = Modifier) {
     Text (
         modifier = modifier,
         text = "Info Screen"
