@@ -1,13 +1,23 @@
 package com.example.viikkotehtava4.screens
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.material3.Text
+import androidx.navigation.NavController
+import com.example.viikkotehtava4.components.ScreenTopBar
 
 @Composable
-fun SettingsScreen(navController: NavController, modifier: Modifier = Modifier) {
-    Text (
-        modifier = modifier,
-        text = "Settings Screen"
-    )
+fun SettingsScreen(navController: NavController) {
+    Scaffold(
+        topBar = {
+            ScreenTopBar("Settings", navController)
+        },
+    ) { innerPadding ->
+        Text(
+            text = "Settings Screen",
+            modifier = Modifier.padding((innerPadding))
+        )
+    }
 }
