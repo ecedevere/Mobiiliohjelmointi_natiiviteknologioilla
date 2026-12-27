@@ -13,9 +13,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.bmimvvm.viewmodels.BMIViewModel
 
 @Composable
-fun BMICalc(modifier: Modifier = Modifier) {
+fun BMICalc(modifier: Modifier = Modifier, bmiViewModel: BMIViewModel = viewModel() ) {
     Column(
         modifier = modifier.padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -28,8 +30,8 @@ fun BMICalc(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth()
         )
         OutlinedTextField(
-            value = "",
-            onValueChange = {},
+            value = bmiViewModel.heightInput,
+            onValueChange = {bmiViewModel.heightInput = it},
             singleLine = true,
             label = {
                 Text(
@@ -40,8 +42,8 @@ fun BMICalc(modifier: Modifier = Modifier) {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
         OutlinedTextField(
-            value = "",
-            onValueChange = {},
+            value = bmiViewModel.weightInput,
+            onValueChange = {bmiViewModel.weightInput = it},
             singleLine = true,
             label = {
                 Text(
@@ -52,7 +54,7 @@ fun BMICalc(modifier: Modifier = Modifier) {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
         Text(
-            text = "Your bmi is ...."
+            text = "Your bmi is ${"%.1f".format(bmiViewModel.result)}"
         )
     }
 }
