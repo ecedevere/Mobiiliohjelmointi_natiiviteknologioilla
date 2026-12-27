@@ -10,10 +10,12 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.bmimvvm.R
 import com.example.bmimvvm.viewmodels.BMIViewModel
 
 @Composable
@@ -23,7 +25,7 @@ fun BMICalc(modifier: Modifier = Modifier, bmiViewModel: BMIViewModel = viewMode
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(
-            text = "Bmi calculator",
+            text = stringResource(R.string.bmi_calculator),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.primary,
             textAlign = TextAlign.Center,
@@ -35,7 +37,7 @@ fun BMICalc(modifier: Modifier = Modifier, bmiViewModel: BMIViewModel = viewMode
             singleLine = true,
             label = {
                 Text(
-                    text = "Height in meters"
+                    text = stringResource(R.string.height_in_meters)
                 )
             },
             modifier = Modifier.fillMaxWidth(),
@@ -47,14 +49,14 @@ fun BMICalc(modifier: Modifier = Modifier, bmiViewModel: BMIViewModel = viewMode
             singleLine = true,
             label = {
                 Text(
-                    text = "Weight in kilograms"
+                    text = stringResource(R.string.weight_in_kilograms)
                 )
             },
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         )
         Text(
-            text = "Your bmi is ${"%.1f".format(bmiViewModel.result)}"
+            text = stringResource(R.string.your_bmi_is, "%.1f".format(bmiViewModel.result))
         )
     }
 }
