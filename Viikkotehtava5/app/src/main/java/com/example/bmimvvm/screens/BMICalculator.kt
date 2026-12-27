@@ -33,7 +33,7 @@ fun BMICalc(modifier: Modifier = Modifier) {
             singleLine = true,
             label = {
                 Text(
-                    text = "Height"
+                    text = "Height in meters"
                 )
             },
             modifier = Modifier.fillMaxWidth(),
@@ -45,7 +45,7 @@ fun BMICalc(modifier: Modifier = Modifier) {
             singleLine = true,
             label = {
                 Text(
-                    text = "Weight"
+                    text = "Weight in kilograms"
                 )
             },
             modifier = Modifier.fillMaxWidth(),
