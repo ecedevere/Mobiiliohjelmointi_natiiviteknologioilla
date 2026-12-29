@@ -19,9 +19,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
-import com.example.viikkotehtava4.R
+import com.example.viikkotehtava4.R@OptIn(ExperimentalMaterial3Api::class)
 
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
 fun MainTopAppBar(title: String, navController: NavController) {
     var expanded by remember { mutableStateOf(false) }
