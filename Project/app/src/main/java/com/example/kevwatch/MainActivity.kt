@@ -47,16 +47,16 @@ fun Navigation (modifier: Modifier = Modifier){
         startDestination = "welcome"
     ) {
         composable (route = "welcome") {
-            WelcomeScreen(modifier)
+            WelcomeScreen(navController = navController, modifier)
         }
         composable (route = "main") {
-            MainScreen(modifier)
+            MainScreen(navController = navController, modifier)
         }
         composable (route = "info") {
-            InfoScreen(modifier)
+            InfoScreen(navController = navController, modifier)
         }
         composable (route = "details") {
-            VulnerabilityDetailScreen(modifier)
+            VulnerabilityDetailScreen(navController = navController, modifier)
         }
     }
 }
