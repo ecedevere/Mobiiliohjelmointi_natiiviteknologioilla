@@ -42,7 +42,7 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
 
     var all by rememberSaveable { mutableStateOf(true) }
     var isUsedByRW by rememberSaveable { mutableStateOf(false) }
-    var query by rememberSaveable {mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
     val uiState by viewModel.uiState.collectAsState()
 
     // get today's date
@@ -100,13 +100,8 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     // MAYBE OWN COMPONENT ?
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
                         OutlinedTextField(
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.fillMaxWidth(),
                             value = query,
                             onValueChange = {query = it},
                             label = {
@@ -114,17 +109,14 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
                                     text = "Search..."
                                 )
                             },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Default.Search,
+                                    contentDescription = "Search icon"
+                                )
+                            },
                             singleLine = true
                         )
-                        Button(
-                            onClick = {}
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Search,
-                                contentDescription = "Search"
-                            )
-                        }
-                    }
                     // MAYBE OWN COMPONENT ?
                     Column {
                         Row(
@@ -187,4 +179,3 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
         }
     }
 }
-
