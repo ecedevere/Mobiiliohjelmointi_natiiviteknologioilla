@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -38,7 +37,7 @@ import com.example.kevwatch.components.VulnerabilityItem
 import com.example.kevwatch.viewmodels.VulnerabilityViewModel
 
 @Composable
-fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel = viewModel()) {
+fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel ) {
 
     var all by rememberSaveable { mutableStateOf(true) }
     var isUsedByRW by rememberSaveable { mutableStateOf(false) }
@@ -169,8 +168,13 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
                             modifier = Modifier.fillMaxSize()
                         ) {
                             items(filteredList) { vulnerability ->
-                                VulnerabilityItem(vulnerability = vulnerability)
-
+                                VulnerabilityItem(
+                                    vulnerability = vulnerability,
+                                    onClick = {
+                                        viewModel.selected = vulnerability
+                                        navController.navigate("details")
+                                    }
+                                )
                             }
                         }
                     }
