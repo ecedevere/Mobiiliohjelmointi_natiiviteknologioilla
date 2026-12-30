@@ -1,5 +1,8 @@
 package com.example.kevwatch.screens
 
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,7 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -53,11 +55,12 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
 
     if (!all) {
         filteredList = filteredList.filter {
-            it.dateAdded >= threeDaysAgo }
+            it.dateAdded >= threeDaysAgo
+        }
     }
 
     if (isUsedByRW) {
-        filteredList=filteredList.filter { it.knownRansomwareCampaignUse == "Known" }
+        filteredList = filteredList.filter { it.knownRansomwareCampaignUse == "Known" }
     }
 
     Scaffold(
@@ -74,7 +77,7 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
         ) {
             if (uiState.isLoading) {
                 CircularProgressIndicator()
-            } else if (uiState.errorMessage !=null){
+            } else if (uiState.errorMessage != null) {
                 Box(
                     contentAlignment = Alignment.Center
                 ) {
@@ -87,81 +90,87 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-            // MAYBE OWN COMPONENT ?
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                OutlinedTextField(
-                    modifier = Modifier.weight(1f),
-                    value = "",
-                    onValueChange = {},
-                    label = {
-                        Text(
-                            text = "Search..."
-                        )
-                    },
-                    singleLine = true
-                )
-                Button(
-                    onClick = {}
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Search,
-                        contentDescription = "Search"
-                    )
-                }
-            }
-            // MAYBE OWN COMPONENT ?
-            Column {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        RadioButton(
-                            selected = all,
-                            onClick = {
-                                all = true
-                            }
-                        )
-                        Text("All")
-                    }
+                    // MAYBE OWN COMPONENT ?
                     Row(
                         modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(
-                            selected = !all,
-                            onClick = {
-                                all = false
-                            }
+                        OutlinedTextField(
+                            modifier = Modifier.weight(1f),
+                            value = "",
+                            onValueChange = {},
+                            label = {
+                                Text(
+                                    text = "Search..."
+                                )
+                            },
+                            singleLine = true
                         )
-                        Text("Last 3 days")
+                        Button(
+                            onClick = {}
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Search,
+                                contentDescription = "Search"
+                            )
+                        }
                     }
-                }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Checkbox(
-                        checked = isUsedByRW,
-                        onCheckedChange = { isUsedByRW = it }
-                    )
-                    Text("Only ransomware")
-                }
+                    // MAYBE OWN COMPONENT ?
+                    Column {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                RadioButton(
+                                    selected = all,
+                                    onClick = {
+                                        all = true
+                                    }
+                                )
+                                Text("All")
+                            }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                RadioButton(
+                                    selected = !all,
+                                    onClick = {
+                                        all = false
+                                    }
+                                )
+                                Text("Last 3 days")
+                            }
+                        }
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Checkbox(
+                                checked = isUsedByRW,
+                                onCheckedChange = { isUsedByRW = it }
+                            )
+                            Text("Only ransomware")
+                        }
 
-            }
-            // THE LIST
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize()
-                    ) {
-                        items(uiState.vulnerabilities) { vulnerability ->
-                            VulnerabilityItem(vulnerability = vulnerability)
+                    }
+                    // THE LIST
+                    if (filteredList.isEmpty()) {
+                        Text(
+                            text = "No results"
+                        )
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize()
+                        ) {
+                            items(filteredList) { vulnerability ->
+                                VulnerabilityItem(vulnerability = vulnerability)
 
+                            }
                         }
                     }
                 }
