@@ -42,6 +42,24 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
     var isUsedByRW by rememberSaveable { mutableStateOf(false) }
     val uiState by viewModel.uiState.collectAsState()
 
+    // get today's date
+    val dateToday = Calendar.getInstance()
+    // go 3 days back = add minus 3 days
+    dateToday.add(Calendar.DAY_OF_YEAR, -3)
+    val format = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+    val threeDaysAgo = format.format(dateToday.time)
+
+    var filteredList = uiState.vulnerabilities
+
+    if (!all) {
+        filteredList = filteredList.filter {
+            it.dateAdded >= threeDaysAgo }
+    }
+
+    if (isUsedByRW) {
+        filteredList=filteredList.filter { it.knownRansomwareCampaignUse == "Known" }
+    }
+
     Scaffold(
         topBar = {
             MainTopAppBar("KEV Watch", navController)
