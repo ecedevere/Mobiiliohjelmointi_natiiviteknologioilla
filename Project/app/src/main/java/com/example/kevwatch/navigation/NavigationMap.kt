@@ -29,13 +29,13 @@ fun AppNavigation() {
             WelcomeScreen(navController)
         }
         composable(route = mainRoute) {
-            MainScreen(navController)
+            MainScreen(navController, viewModel)
         }
         composable(route = infoRoute) {
             InfoScreen(navController)
         }
         composable(route = detailsRoute) {
-            VulnerabilityDetailScreen(navController)
+            VulnerabilityDetailScreen(navController, viewModel)
         }
     }
 }
