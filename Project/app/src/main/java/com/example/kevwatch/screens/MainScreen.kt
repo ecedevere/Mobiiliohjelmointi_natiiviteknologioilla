@@ -97,27 +97,32 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
             Column {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    RadioButton(
-                        selected = all,
-                        onClick = {
-                            all = true
-                        }
-                    )
-                    Text("All")
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    RadioButton(
-                        selected = !all,
-                        onClick = {
-                            all = false
-                        }
-                    )
-                    Text("Last 3 days")
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = all,
+                            onClick = {
+                                all = true
+                            }
+                        )
+                        Text("All")
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = !all,
+                            onClick = {
+                                all = false
+                            }
+                        )
+                        Text("Last 3 days")
+                    }
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically
