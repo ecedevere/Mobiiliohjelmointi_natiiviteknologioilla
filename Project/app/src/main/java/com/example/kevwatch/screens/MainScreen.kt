@@ -42,6 +42,7 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
 
     var all by rememberSaveable { mutableStateOf(true) }
     var isUsedByRW by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable {mutableStateOf("") }
     val uiState by viewModel.uiState.collectAsState()
 
     // get today's date
@@ -61,6 +62,14 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
 
     if (isUsedByRW) {
         filteredList = filteredList.filter { it.knownRansomwareCampaignUse == "Known" }
+    }
+
+    if (query != ""){
+        filteredList = filteredList.filter {
+                    it.vendorProject.contains(query, ignoreCase = true) ||
+                    it.product.contains(query, ignoreCase = true) ||
+                    it.cveID.contains(query, ignoreCase = true)
+        }
     }
 
     Scaffold(
@@ -98,8 +107,8 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
                     ) {
                         OutlinedTextField(
                             modifier = Modifier.weight(1f),
-                            value = "",
-                            onValueChange = {},
+                            value = query,
+                            onValueChange = {query = it},
                             label = {
                                 Text(
                                     text = "Search..."
