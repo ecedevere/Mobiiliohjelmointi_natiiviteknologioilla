@@ -75,6 +75,7 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 OutlinedTextField(
+                    modifier = Modifier.weight(1f),
                     value = "",
                     onValueChange = {},
                     label = {
