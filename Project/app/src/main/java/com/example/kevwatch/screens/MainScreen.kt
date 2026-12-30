@@ -24,6 +24,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,8 +38,8 @@ import com.example.kevwatch.viewmodels.VulnerabilityViewModel
 @Composable
 fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel = viewModel()) {
 
-    var all by remember { mutableStateOf(true) }
-    var isUsedByRW by remember { mutableStateOf(false) }
+    var all by rememberSaveable { mutableStateOf(true) }
+    var isUsedByRW by rememberSaveable { mutableStateOf(false) }
     val uiState by viewModel.uiState.collectAsState()
 
     Scaffold(
