@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
@@ -37,6 +38,7 @@ import com.example.kevwatch.viewmodels.VulnerabilityViewModel
 fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel = viewModel()) {
 
     var all by remember { mutableStateOf(true) }
+    var isUsedByRW by remember { mutableStateOf(false) }
     val uiState by viewModel.uiState.collectAsState()
 
     Scaffold(
@@ -117,6 +119,16 @@ fun MainScreen(navController: NavController, viewModel: VulnerabilityViewModel =
                     )
                     Text("Last 3 days")
                 }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(
+                        checked = isUsedByRW,
+                        onCheckedChange = { isUsedByRW = it }
+                    )
+                    Text("Only ransomware")
+                }
+
             }
             // THE LIST
                     LazyColumn(
